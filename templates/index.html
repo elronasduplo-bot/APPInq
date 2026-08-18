@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inquilinos</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🏠 Inquilinos</h1>
+
+    <div class="top-bar">
+        <a href="/agregar" class="btn">➕ Agregar</a>
+    </div>
+
+    <!-- 📱 CARDS -->
+    <div class="cards">
+        {% for i in inquilinos %}
+        <div class="card">
+
+            <p><strong>Nombre:</strong> {{ i.nombres }} {{ i.apellidos }}</p>
+            <p><strong>Cédula:</strong> {{ i.cedula }}</p>
+            <p><strong>Correo:</strong> {{ i.correo if i.correo else '—' }}</p>
+            <p><strong>Teléfono:</strong> {{ i.telefono if i.telefono else '—' }}</p>
+            <p><strong>Ingreso:</strong> {{ i.fecha_ingreso.strftime('%d/%m/%Y') if i.fecha_ingreso }}</p>
+            <p><strong>Lugar:</strong> {{ i.lugar if i.lugar else '—' }}</p>
+
+            <p>
+                <strong>Estado:</strong>
+                <span style="font-weight:bold; color:
+                    {% if i.dias_restantes < 0 %}#e74c3c
+                    {% elif i.dias_restantes == 0 %}#f39c12
+                    {% else %}#2ecc71{% endif %}">
+                    
+                    {% if i.dias_restantes < 0 %}
+                        🔴 Atrasado ({{ i.dias_restantes }})
+                    {% elif i.dias_restantes == 0 %}
+                        🟠 Hoy paga
+                    {% else %}
+                        🟢 Al día ({{ i.dias_restantes }} días)
+                    {% endif %}
+                </span>
+            </p>
+
+            <div class="card-actions">
+
+                <!-- ❌ ELIMINAR (SIEMPRE) -->
+                <a href="/eliminar/{{ i.id }}"
+                   onclick="return confirm('¿Eliminar a {{ i.nombres }}?')"
+                   class="btn btn-danger">
+                   🗑 Eliminar
+                </a>
+
+                <a href="/editar/{{ i.id }}" class="btn">
+                    ✏️ Editar
+                </a>
+
+                {% if i.dias_restantes <= 0 %}
+
+                <!-- ✔ PAGAR -->
+                <a href="/marcar_pagado/{{ i.id }}"
+                   onclick="return confirm('¿Confirmar pago de {{ i.nombres }}?')"
+                   class="btn btn-success">
+                   ✔ Marcar Pago
+                </a>
+
+                <!-- 📧 CORREO -->
+                <a href="/reenviar_correo/{{ i.id }}"
+                   onclick="return confirm('¿Reenviar correo a {{ i.nombres }}?')"
+                   class="btn btn-email">
+                   📧 Reenviar Correo
+                </a>
+
+                <!-- 💬 WHATSAPP -->
+                {% if i.whatsapp_link %}
+                <a class="btn" target="_blank" href="{{ i.whatsapp_link }}">
+                    💬 WHATSAPP
+                </a>
+                {% endif %}
+
+                {% else %}
+                    <span class="badge">✔ Pagado</span>
+                {% endif %}
+
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- 💻 TABLA -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Correo</th>
+                    <th>Lugar</th>
+                    <th>Teléfono</th>
+                    <th>Ingreso</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for i in inquilinos %}
+                <tr>
+                    <td>{{ i.nombres }} {{ i.apellidos }}</td>
+                    <td>{{ i.cedula }}</td>
+                    <td>{{ i.correo if i.correo else '—' }}</td>
+                    <td>{{ i.lugar if i.lugar else '—' }}</td>
+                    <td>{{ i.telefono if i.telefono else '—' }}</td>
+                    <td>{{ i.fecha_ingreso.strftime('%d/%m/%Y') if i.fecha_ingreso }}</td>
+
+                    <td>
+                        <span style="font-weight:bold; color:
+                            {% if i.dias_restantes < 0 %}#e74c3c
+                            {% elif i.dias_restantes == 0 %}#f39c12
+                            {% else %}#2ecc71{% endif %}">
+
+                            {% if i.dias_restantes < 0 %}
+                                🔴 Atrasado
+                            {% elif i.dias_restantes == 0 %}
+                                🟠 Hoy
+                            {% else %}
+                                🟢 Al día
+                            {% endif %}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <!-- ❌ ELIMINAR -->
+                        <a href="/eliminar/{{ i.id }}"
+                           onclick="return confirm('¿Eliminar a {{ i.nombres }}?')"
+                           class="btn btn-danger">
+                           🗑 Eliminar
+                        </a>
+
+                        <a href="/editar/{{ i.id }}" class="btn">
+                            ✏️ Editar
+                        </a>
+
+                        {% if i.dias_restantes <= 0 %}
+
+                        <!-- ✔ PAGAR -->
+                        <a href="/marcar_pagado/{{ i.id }}"
+                           onclick="return confirm('¿Confirmar pago de {{ i.nombres }}?')"
+                           class="btn btn-success">
+                           ✔ Marcar Pago
+                        </a>
+
+                        <!-- 📧 CORREO -->
+                        <a href="/reenviar_correo/{{ i.id }}"
+                           onclick="return confirm('¿Reenviar correo a {{ i.nombres }}?')"
+                           class="btn btn-email">
+                           📧 Reenviar Correo
+                        </a>
+
+                        <!-- 💬 WHATSAPP -->
+                        {% if i.whatsapp_link %}
+                        <a class="btn" target="_blank" href="{{ i.whatsapp_link }}">
+                            💬 WHATSAPP
+                        </a>
+                        {% endif %}
+
+                        {% else %}
+                            <span class="badge">✔ Pagado</span>
+                        {% endif %}
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

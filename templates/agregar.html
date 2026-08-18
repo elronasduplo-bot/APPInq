@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Editar Inquilino' if inquilino else 'Agregar Inquilino' }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>
+        {{ '✏️ Editar Inquilino' if inquilino else '➕ Agregar Inquilino' }}
+    </h2>
+
+    <form method="POST">
+
+        <label>Nombres</label>
+        <input type="text" name="nombres" required
+               value="{{ inquilino.nombres if inquilino else '' }}">
+
+        <label>Apellidos</label>
+        <input type="text" name="apellidos" required
+               value="{{ inquilino.apellidos if inquilino else '' }}">
+
+        <label>Cédula</label>
+        <input type="text" name="cedula" required
+               value="{{ inquilino.cedula if inquilino else '' }}">
+
+        <label>Correo</label>
+        <input type="email" name="correo"
+               value="{{ inquilino.correo if inquilino else '' }}">
+
+        <label>Lugar</label>
+        <input type="text" name="lugar"
+               value="{{ inquilino.lugar if inquilino else '' }}">
+
+        <label>Teléfono</label>
+        <input type="text" name="telefono" placeholder="0991234567" required
+               value="{{ inquilino.telefono if inquilino else '' }}">
+
+        <label>Fecha de ingreso</label>
+        <input type="date" name="fecha_ingreso" required
+               value="{{ inquilino.fecha_ingreso.strftime('%Y-%m-%d') if inquilino and inquilino.fecha_ingreso else '' }}">
+
+        <button type="submit" class="btn">
+            {{ 'Actualizar' if inquilino else 'Guardar' }}
+        </button>
+
+    </form>
+
+    <a href="/" class="btn btn-back">⬅ Volver</a>
+
+</div>
+
+</body>
+</html>
